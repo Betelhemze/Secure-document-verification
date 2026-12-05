@@ -9,13 +9,11 @@ This system provides a trusted environment for issuing and verifying digital doc
 ## Features
 
 ### 🔐 Authentication & Authorization
-
 - JWT-based authentication
 - Role-based access control (Admin, Issuer, Verifier)
 - Secure password hashing with bcrypt
 
 ### 📄 Document Management
-
 - Document issuance with metadata
 - QR code generation for verification
 - Document status tracking (Active, Expired, Revoked)
@@ -25,32 +23,27 @@ This system provides a trusted environment for issuing and verifying digital doc
 ### 👥 User Roles
 
 #### Admin
-
 - User management and approval
 - System-wide analytics
 - Document oversight and logs
 
 #### Issuer (Universities/Government)
-
 - Issue digital documents
 - Track issued documents
 - Analytics on document usage
 
 #### Verifier (Employers)
-
 - Verify document authenticity via QR codes
 - View verification history
 - Access to verification logs
 
 ### 📊 Analytics & Reporting
-
 - Real-time charts and statistics
 - Document status pie charts
 - Upload activity line charts
 - Comprehensive logging system
 
 ### 🔧 Technical Features
-
 - Responsive React frontend
 - RESTful API backend
 - MongoDB database
@@ -60,7 +53,6 @@ This system provides a trusted environment for issuing and verifying digital doc
 ## Tech Stack
 
 ### Frontend
-
 - **React 19** - UI framework
 - **Vite** - Build tool and dev server
 - **React Router** - Client-side routing
@@ -72,7 +64,6 @@ This system provides a trusted environment for issuing and verifying digital doc
 - **jsPDF** - PDF generation
 
 ### Backend
-
 - **Node.js** - Runtime environment
 - **Express.js** - Web framework
 - **MongoDB** - Database
@@ -133,7 +124,6 @@ secure-docs/
 ## Installation
 
 ### Prerequisites
-
 - Node.js (v16 or higher)
 - MongoDB
 - npm or yarn
@@ -141,23 +131,21 @@ secure-docs/
 ### Backend Setup
 
 1. Navigate to the server directory:
-
    ```bash
    cd server
    ```
 
 2. Install dependencies:
-
    ```bash
    npm install
    ```
 
 3. Create a `.env` file in the server directory with the following variables:
-
    ```
    PORT=3000
-   MONGODB_URI=mongodb://localhost:27017/secure-docs
+   MONGO_URI=mongodb://localhost:27017/secure-docs
    JWT_SECRET=your_jwt_secret_key
+   CLIENT_URL=http://localhost:5173
    ```
 
 4. Start the MongoDB service on your system
@@ -172,13 +160,11 @@ The server will run on `http://localhost:3000`
 ### Frontend Setup
 
 1. Navigate to the client directory:
-
    ```bash
    cd client/secure-docReactapp
    ```
 
 2. Install dependencies:
-
    ```bash
    npm install
    ```
@@ -201,25 +187,21 @@ The frontend will run on `http://localhost:5173`
 ## API Endpoints
 
 ### Authentication
-
 - `POST /api/auth/register` - User registration
 - `POST /api/auth/login` - User login
 - `POST /api/auth/logout` - User logout
 
 ### Users
-
 - `GET /api/user/profile` - Get user profile
 - `PUT /api/user/profile` - Update user profile
 
 ### Documents
-
 - `POST /api/document/issue` - Issue a new document
 - `GET /api/document/list` - Get user's documents
 - `GET /api/document/verify/:id` - Verify a document
 - `PUT /api/document/status` - Update document status
 
 ### Analytics
-
 - `GET /api/analytics/overview` - Get system analytics
 - `GET /api/analytics/documents` - Document statistics
 
