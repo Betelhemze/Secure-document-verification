@@ -1,26 +1,27 @@
 import React,{useState,useEffect} from 'react'
 import './userDoc.css'
+import { Link } from 'react-router-dom';
 const mockUsers = [
   {
     id: 1,
-    name: "Institution A",
+    name: "Abeba",
     role: "Issuer",
     status: "pending",
-    email: "a@inst.com",
+    email: "abeba@gmail.com",
   },
   {
     id: 2,
-    name: "Verifier B",
+    name: "hawa",
     role: "Verifier",
     status: "active",
-    email: "b@verify.com",
+    email: "hawa@gmail.com",
   },
   {
     id: 3,
-    name: "Admin C",
-    role: "Admin",
-    status: "deactivated",
-    email: "c@admin.com",
+    name: "josh",
+    role: "Issuer",
+    status: "Active",
+    email: "Josh@admin.com",
   },
 ];
 const UserDoc = () => {
@@ -66,35 +67,30 @@ const UserDoc = () => {
         <nav>
           <ul className="dash">
             <li>
-              <a href="#">
+              <Link to="/">
                 <i class="bx  bx-dashboard-alt"></i>
                 <span className="nav-item">Home</span>
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#" className="active">
+              <Link to="/adminDashboard" className="active">
                 <i class="bx  bx-file-plus"></i>
                 <span className="nav-item">Dashboard</span>
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#">
+              <Link to="/adminlogs">
                 <i class="bx  bx-checklist"></i>
                 <span className="nav-item">Verification Log</span>
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#">
+              <Link href="#">
                 <i class="bx  bx-chart-line"></i>
                 <span className="nav-item">User documntaion</span>
-              </a>
+              </Link>
             </li>
-            <li>
-              <a href="#">
-                <i class="bx  bx-chart-line"></i>
-                <span className="nav-item">Approve/Reject Issuer</span>
-              </a>
-            </li>
+            
             <li>
               <button className="logout">
                 <i class="fa-solid fa-right-from-bracket"></i>

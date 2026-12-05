@@ -1,5 +1,6 @@
 import React,{useState,useEffect} from 'react'
 import './admindashboard.css'
+import { Link } from 'react-router-dom';
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import StatusPieChart from "../../../components/Charts/StatusPieChart";
@@ -34,35 +35,30 @@ const AdminDashboard = () => {
         <nav>
           <ul className="dash">
             <li>
-              <a href="#">
+              <Link to="/">
                 <i class="bx  bx-dashboard-alt"></i>
                 <span className="nav-item">Home</span>
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#" className="active">
+              <Link to="/adminDashboard" className="active">
                 <i class="bx  bx-file-plus"></i>
                 <span className="nav-item">Dashboard</span>
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#">
+              <Link to="/adminlogs">
                 <i class="bx  bx-checklist"></i>
                 <span className="nav-item">Verification Log</span>
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#">
+              <Link to="/userDocumentaion">
                 <i class="bx  bx-chart-line"></i>
                 <span className="nav-item">User documntaion</span>
-              </a>
+              </Link>
             </li>
-            <li>
-              <a href="#">
-                <i class="bx  bx-chart-line"></i>
-                <span className="nav-item">Approve/Reject Issuer</span>
-              </a>
-            </li>
+            <li></li>
             <li>
               <button className="logout">
                 <i class="fa-solid fa-right-from-bracket"></i>
@@ -133,9 +129,7 @@ const AdminDashboard = () => {
           </div>
           <div className="qucik-analysis card">
             <h4>Quick Analysis</h4>
-            <div className="chart-placeholder">
-              <StatusPieChart />
-            </div>
+            
             <ul className="legend">
               <li>
                 <span className="dot verified"></span> 50% Verified

@@ -69,6 +69,12 @@ const UploadDocx = () => {
         <nav>
           <ul className="dash">
             <li>
+              <Link to="/">
+                <i class="bx  bx-dashboard-alt"></i>
+                <span className="nav-item">Home</span>
+              </Link>
+            </li>
+            <li>
               <Link to="/issuer">
                 <i class="bx  bx-dashboard-alt"></i>
                 <span className="nav-item">Dashboard</span>
@@ -81,11 +87,11 @@ const UploadDocx = () => {
               </Link>
             </li>
             <li>
-                                      <Link to="/IssuedDocxs">
-                                        <i class="bx  bx-file-plus"></i>
-                                        <span className="nav-item">Issue Document</span>
-                                      </Link>
-                                    </li>
+              <Link to="/IssuedDocxs">
+                <i class="bx  bx-file-plus"></i>
+                <span className="nav-item">Issue Document</span>
+              </Link>
+            </li>
             <li>
               <Link to="/listDocs">
                 <i class="bx  bx-checklist"></i>

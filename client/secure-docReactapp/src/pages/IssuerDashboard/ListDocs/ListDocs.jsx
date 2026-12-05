@@ -142,6 +142,12 @@ const handleHistory = async (id) => {
         <nav>
           <ul className="dash">
             <li>
+              <Link to="/">
+                <i class="bx  bx-dashboard-alt"></i>
+                <span className="nav-item">Home</span>
+              </Link>
+            </li>
+            <li>
               <Link to="/issuer">
                 <i class="bx  bx-dashboard-alt"></i>
                 <span className="nav-item">Dashboard</span>
@@ -154,11 +160,11 @@ const handleHistory = async (id) => {
               </Link>
             </li>
             <li>
-                          <Link to="/IssuedDocxs">
-                            <i class="bx  bx-file-plus"></i>
-                            <span className="nav-item">Issue Document</span>
-                          </Link>
-                        </li>
+              <Link to="/IssuedDocxs">
+                <i class="bx  bx-file-plus"></i>
+                <span className="nav-item">Issue Document</span>
+              </Link>
+            </li>
             <li>
               <Link to="/listDocs" className="actives">
                 <i class="bx  bx-checklist"></i>
@@ -297,27 +303,26 @@ const handleHistory = async (id) => {
                 )}
               </tbody>
             </table>
-             
-      {selectedHistory && (
-        <div className="history-modal">
-          <h3>Document History</h3>
-          {selectedHistory.length === 0 ? (
-            <p>No history available</p>
-          ) : (
-            <ul>
-              {selectedHistory.map((item, index) => (
-                <li key={index}>
-                  {item.action} by {item.user} on{" "}
-                  {new Date(item.date).toLocaleString()}
-                </li>
-              ))}
-            </ul>
-          )}
-          <button onClick={() => setSelectedHistory(null)}>Close</button>
-        </div>
-      )}
+
+            {selectedHistory && (
+              <div className="history-modal">
+                <h3>Document History</h3>
+                {selectedHistory.length === 0 ? (
+                  <p>No history available</p>
+                ) : (
+                  <ul>
+                    {selectedHistory.map((item, index) => (
+                      <li key={index}>
+                        {item.action} by {item.user} on{" "}
+                        {new Date(item.date).toLocaleString()}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <button onClick={() => setSelectedHistory(null)}>Close</button>
+              </div>
+            )}
           </section>
-          
         </div>
       </main>
     </div>

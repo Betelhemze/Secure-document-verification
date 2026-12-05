@@ -1,22 +1,24 @@
 require("dotenv").config();
-const dotenv = require("dotenv");
 const express = require("express");
-const mongoose = require("mongoose");
 const app = express();
 const connectionDB = require("./config/db.js");
-const errorHanlder =require("./middleware/errorHandler")
-const authRoutes = require("./routes/authRoutes")
-const userRoutes = require("./routes/userRoutes")
-const documentRoutes = require("./routes/documentRoute")
-const analyticsRoutes = require("./routes/analyticsRoutes")
+const errorHanlder = require("./middleware/errorHandler");
+const authRoutes = require("./routes/authRoutes");
+const userRoutes = require("./routes/userRoutes");
+const documentRoutes = require("./routes/documentRoute");
+const analyticsRoutes = require("./routes/analyticsRoutes");
 const cors = require("cors");
 const cron = require("node-cron");
 
 connectionDB();
 
-
 const port = process.env.PORT || 3000;
-app.use(cors({ origin: "http://localhost:5173", credentials: true }));
+
+const allowedOrigins = process.env.CLIENT_URL
+  ? process.env.CLIENT_URL.split(",").map((o) => o.trim())
+  : ["http://localhost:5173"];
+
+app.use(cors({ origin: allowedOrigins, credentials: true }));
 
 
 app.use(express.json());
@@ -33,8 +35,8 @@ app.get("/api/test", (req, res) => {
   res.json({ message: "hello from backend" });
 });
 
-app.listen(3000, () => {
-  console.log("server running on port 3000!");
+app.listen(port, () => {
+  console.log(`Server running on port ${port}`);
 });
 cron.schedule("0 0 * * *", async () => {
   console.log("Checking for expired documents...");

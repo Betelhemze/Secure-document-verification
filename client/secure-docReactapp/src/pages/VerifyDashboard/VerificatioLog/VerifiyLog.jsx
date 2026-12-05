@@ -14,7 +14,7 @@ const VerifiyLog = () => {
     const fetchLogs = async () => {
       try {
         const token = localStorage.getItem("token"); // if using auth
-        const res = await axios.get("http://localhost:3000/api/documents", {
+        const res = await axios.get("http://localhost:3000/api/document", {
           headers: { Authorization: `Bearer ${token}` },
         });
         setLogs(res.data);
@@ -64,6 +64,7 @@ const filteredLogs = logs
       }
     };
   }, []);
+   const userName = localStorage.getItem("name");
   return (
     <div className="verifiylog-container">
       <aside className="sidebar">
@@ -106,7 +107,7 @@ const filteredLogs = logs
       </aside>
       <main className="main-content">
         <header className="header">
-          <h3>Welcome,Issuer</h3>
+          <h3>Welcome,{userName || "verifier"}</h3>
           <div className="icons">
             <span>🔍</span>
             <span>👤</span>
@@ -130,7 +131,6 @@ const filteredLogs = logs
               <option value="verified">Verified</option>
               <option value="revoked">Revoked</option>
             </select>
-            
           </div>
 
           {/* Table */}
@@ -172,7 +172,6 @@ const filteredLogs = logs
           </div>
 
           {/* Modal */}
-          
         </div>
       </main>
     </div>

@@ -70,12 +70,16 @@ const uploadDocs = asyncHandler(async(req,res) =>{
       if (endDate) query.dateOfIssue.$lte = new Date(endDate);
     }
 
-    const documents = await Document.find(query);
+    const documents = await Document.find(query).populate("uploadedBy", "name");
     res.status(200).json(documents);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "Error fetching documents" });
+    console.error(
+      "Error fetching logs:",
+      err.response?.status,
+      err.response?.data
+    );
   }
+
 };
 
  const updateDocumentStatus = async (req, res) => {
@@ -152,7 +156,7 @@ const getDashboardStats = async (req, res) => {
 
 const verifyDocument = async (req, res) => {
   try {
-    const { uniqueId } = req.params;
+    const { docId } = req.params;
 
     // 1️⃣ Check if req.user exists
     if (!req.user) {
@@ -166,15 +170,15 @@ const verifyDocument = async (req, res) => {
     const userRole = req.user.role;
 
     // 2️⃣ Ensure user is a verifier
-    if (userRole !== "Verifier") {
+    /*if (userRole !== "Verifier") {
       return res.status(403).json({
         success: false,
         message: "Forbidden: Only verifiers can verify documents.",
       });
-    }
+    }*/
 
     // 3️⃣ Find the document
-    const document = await Document.findOne({ uniqueId }).populate(
+    const document = await Document.findOne({ uniqueId: docId }).populate(
       "uploadedBy",
       "name institution"
     );
@@ -232,7 +236,17 @@ const verifyDocument = async (req, res) => {
   }
 };
 
+const getAllDocuments = async (req, res) => {
+  try {
+    const documents = await Document.find()
+      .populate("uploadedBy", "name")
+      .sort({ dateOfIssue: -1 });
 
+    res.status(200).json(documents);
+  } catch (err) {
+    res.status(500).json({ message: "Failed to fetch documents" });
+  }
+};
    
 
 
@@ -323,5 +337,6 @@ module.exports = {
   updateDocumentStatus,
   getDocumentHistory,
   verifyDocument,
+  getAllDocuments,
 };
 

@@ -27,7 +27,7 @@ import AboutUs from "./components/Aboutus/aboutus.jsx";
 import ContactUs from "./components/ContactUs/contactus.jsx";
 import RoleProtectedRoute from "./components/Rolebasedroute/RoleProtectedRoute.jsx"
 import Service from "./components/Serve/Serve.jsx";
-
+import IssueDocxs from "./pages/IssuerDashboard/IssueDocxs/IssueDocxs.jsx"
 function App() {
   return (
     <>

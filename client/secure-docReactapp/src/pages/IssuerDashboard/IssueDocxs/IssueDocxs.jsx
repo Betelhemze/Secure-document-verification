@@ -60,6 +60,12 @@ const IssueDocxs = () => {
         <nav>
           <ul className="dash">
             <li>
+              <Link to="/">
+                <i class="bx  bx-dashboard-alt"></i>
+                <span className="nav-item">Home</span>
+              </Link>
+            </li>
+            <li>
               <Link to="/issuer">
                 <i class="bx  bx-dashboard-alt"></i>
                 <span className="nav-item">Dashboard</span>

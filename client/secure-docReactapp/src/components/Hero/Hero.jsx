@@ -13,24 +13,7 @@ const Hero = () => {
     <Navbar/>
     <div className="home-container">
       {/* Navbar */}
-      <nav className="navbar">
-        <div className="nav-left">
-          <span className="logo">SecureDocs</span>
-        </div>
-        <div className="hamburger" onClick={toggleMenu}>
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div className={`nav-right ${isOpen ? "active" : ""}`}>
-          <a href="/">Home</a>
-          <a href="/verify">Verify</a>
-          <a href="/about">About</a>
-          <a href="/contact-us">Contact Us</a>
-          <a href="/login">Login</a>
-          <button className="register-btn">Register</button>
-        </div>
-      </nav>
+      
 
       {/* Hero Section */}
       <section className="hero">

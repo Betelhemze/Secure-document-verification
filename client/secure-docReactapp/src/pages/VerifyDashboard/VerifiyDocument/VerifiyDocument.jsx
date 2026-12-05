@@ -73,6 +73,7 @@ const VerifiyDocument = () => {
           return () => scanner.clear();
         }
       }, [scanMode]);
+       const userName = localStorage.getItem("name");
     useEffect(() => {
              const btn = document.getElementById("btn");
              const sidebar = document.querySelector(".sidebar");
@@ -133,7 +134,7 @@ const VerifiyDocument = () => {
       </aside>
       <main className="main-content">
         <header className="header">
-          <h3>Welcome,Issuer</h3>
+          <h3>Welcome,{userName || "verifier"}</h3>
           <div className="icons">
             <span>🔍</span>
             <span>👤</span>
@@ -178,7 +179,6 @@ const VerifiyDocument = () => {
           {/* ✅ Move the message here, outside verify-right */}
           {message && <div className={`feedback ${status}`}>{message}</div>}
         </div>
-        
       </main>
     </div>
   );
