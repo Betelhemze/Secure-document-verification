@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import axios from "../../../Axios/axiosInstance";
-import './issuedocxs.css'
+import './issueDocxs.css'
 const IssueDocxs = () => {
     const [documents, setDocuments] = useState([]);
     const fetchDraftDocuments = async () => {

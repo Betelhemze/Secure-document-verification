@@ -4,7 +4,7 @@ import "jspdf-autotable";
 import axios from "../../../Axios/axiosInstance";
 import { Link } from 'react-router-dom';
 import sample from '../../../assets/sample-doc.jpg'
-import './VerifiyLog.css'
+import './verifiyLog.css'
 const VerifiyLog = () => {
   const [logs, setLogs] = useState([]);
   const [filter, setFilter] = useState("all"); // all, verified, revoked

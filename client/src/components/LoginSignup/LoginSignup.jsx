@@ -1,5 +1,5 @@
 import axios from "../../Axios/axiosInstance";
-import "./loginSignup.css";
+import "./loginsignup.css";
 
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";

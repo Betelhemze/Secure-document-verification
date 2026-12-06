@@ -1,5 +1,5 @@
 import React from "react";
-import "./ContactUs.css";
+import "./contactus.css";
 import Navbar from "../Navbar/Navbar.jsx";
 import Footer from "../Footer/Footer.jsx";  
 
