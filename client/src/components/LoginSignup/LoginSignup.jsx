@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios from "../../Axios/axiosInstance";
 import "./loginSignup.css";
 
 import React, { useState, useEffect } from "react";
@@ -29,7 +29,7 @@ export default function LoginSignup() {
 
   useEffect(() => {
     axios
-      .get("http://localhost:3000/api/auth")
+      .get("/auth")
       .then((res) => {
         console.log("baceknd response:", res.data);
       })
@@ -48,8 +48,8 @@ export default function LoginSignup() {
 
     try {
       const endpoint = isLogin
-        ? "http://localhost:3000/api/auth/login"
-        : "http://localhost:3000/api/auth/register";
+        ? "/auth/login"
+        : "/auth/register";
       const payload = isLogin
         ? {
             email: formData.email,

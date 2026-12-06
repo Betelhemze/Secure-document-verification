@@ -43,7 +43,10 @@ const uploadDocs = asyncHandler(async(req,res) =>{
        ],
      });
      //generte a qrcode(dataURL) from the document uniqueID
-     const qrCodeData = await QRCode.toDataURL(`http://localhost:5173`);
+     const clientUrl =
+       process.env.CLIENT_URL?.split(",").map((url) => url.trim()).find(Boolean) ||
+       "http://localhost:5173";
+     const qrCodeData = await QRCode.toDataURL(clientUrl);
 
      //save qr code onto the document
        newDoc.qrCode = qrCodeData;

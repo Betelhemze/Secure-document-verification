@@ -1,6 +1,6 @@
 import React , {useEffect,useState,useMemo}from 'react'
 import { Link } from 'react-router-dom';
-import axios from "axios"
+import axios from "../../../Axios/axiosInstance"
 import './listDocs.css'
 const ListDocs = () => {
   
@@ -8,7 +8,6 @@ const ListDocs = () => {
   const [selectedHistory, setSelectedHistory] = useState(null);
   const fetchDocuments = async () => {
   try {
-    const token = localStorage.getItem("token");
     const params = new URLSearchParams();
 
     if (filters.type.length > 0) params.append("type", filters.type.join(","));
@@ -16,9 +15,7 @@ const ListDocs = () => {
     if (filters.dateRange.from) params.append("startDate", filters.dateRange.from);
     if (filters.dateRange.to) params.append("endDate", filters.dateRange.to);
 
-    const res = await axios.get(`http://localhost:3000/api/document?${params.toString()}`, {
-      headers: { Authorization: `Bearer ${token}` },
-    });
+    const res = await axios.get(`/document?${params.toString()}`);
     setDocuments(res.data);
   } catch (error) {
     console.error("Error fetching documents:", error);
@@ -32,11 +29,9 @@ const handleEdit = (id) => {
 
 const handleWithdraw = async (id) => {
   try {
-    const token = localStorage.getItem("token");
     await axios.patch(
-      `http://localhost:3000/api/document/${id}/status`,
-      { status: "Revoked" },
-      { headers: { Authorization: `Bearer ${token}` } }
+      `/document/${id}/status`,
+      { status: "Revoked" }
     );
     alert("Document withdrawn successfully!");
     fetchDocuments(); // refresh list
@@ -48,10 +43,8 @@ const handleWithdraw = async (id) => {
 
 const handleHistory = async (id) => {
   try {
-    const token = localStorage.getItem("token");
     const res = await axios.get(
-      `http://localhost:3000/api/document/${id}/history`,
-      { headers: { Authorization: `Bearer ${token}` } }
+      `/document/${id}/history`
     );
     setSelectedHistory(res.data.history);
     

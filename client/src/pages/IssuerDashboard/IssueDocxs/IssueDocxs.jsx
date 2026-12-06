@@ -1,16 +1,12 @@
 import React, { useEffect, useState, useMemo } from "react";
 import { Link } from "react-router-dom";
-import axios from "axios";
+import axios from "../../../Axios/axiosInstance";
 import './issuedocxs.css'
 const IssueDocxs = () => {
     const [documents, setDocuments] = useState([]);
-    const token = localStorage.getItem("token");
-
     const fetchDraftDocuments = async () => {
       try {
-        const res = await axios.get("http://localhost:3000/api/document", {
-          headers: { Authorization: `Bearer ${token}` },
-        });
+        const res = await axios.get("/document");
         const draftsOnly = res.data.filter((doc) => doc.status === "Draft");
         setDocuments(draftsOnly);
       } catch (err) {
@@ -20,9 +16,8 @@ const IssueDocxs = () => {
     const handleIssue = async (id) => {
       try {
         const res = await axios.patch(
-          `http://localhost:3000/api/document/${id}/status`,
-          { status: "Issued" },
-          { headers: { Authorization: `Bearer ${token}` } }
+          `/document/${id}/status`,
+          { status: "Issued" }
         );
         alert("Document issued successfully!");
         fetchDraftDocuments(); // refresh list

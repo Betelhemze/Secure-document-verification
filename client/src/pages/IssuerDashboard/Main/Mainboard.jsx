@@ -1,6 +1,6 @@
 import React, {useEffect,useState} from 'react'
 import { Link } from "react-router-dom";
-import axios from "axios";
+import axios from "../../../Axios/axiosInstance";
 import './styles.css'
 const Mainboard = () => {
    const [recentDocs, setRecentDocs] = useState([]);
@@ -11,12 +11,7 @@ const Mainboard = () => {
      const fetchRecentDocs = async () => {
        try {
          const res = await axios.get(
-           `http://localhost:3000/api/analytics/recent/${issuerId}`,
-           {
-             headers: {
-               Authorization: `Bearer ${localStorage.getItem("token")}`,
-             },
-           }
+           `/analytics/recent/${issuerId}`
          );
          setRecentDocs(res.data);
        } catch (err) {

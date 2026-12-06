@@ -1,7 +1,7 @@
 import React, {useState,useEffect} from 'react'
 import jsPDF from "jspdf";
 import "jspdf-autotable";
-import axios from "axios";
+import axios from "../../../Axios/axiosInstance";
 import { Link } from 'react-router-dom';
 import sample from '../../../assets/sample-doc.jpg'
 import './VerifiyLog.css'
@@ -13,10 +13,7 @@ const VerifiyLog = () => {
   useEffect(() => {
     const fetchLogs = async () => {
       try {
-        const token = localStorage.getItem("token"); // if using auth
-        const res = await axios.get("http://localhost:3000/api/document", {
-          headers: { Authorization: `Bearer ${token}` },
-        });
+        const res = await axios.get("/document");
         setLogs(res.data);
       } catch (err) {
         console.error("Error fetching logs:", err);

@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react'
 import UploadLineChart from '../../../components/Charts/UploadLineChart';
 import StatusPieChart from '../../../components/Charts/StatusPieChart';
 import { Link } from 'react-router-dom';
-import axios from "axios";
+import axios from "../../../Axios/axiosInstance";
 
 import './issueranalysis.css'
 const IssuerAnalysis = () => {
@@ -26,22 +26,12 @@ const IssuerAnalysis = () => {
 
       try {
         
-        const baseUrl = "http://localhost:3000/api";
-
         const [totalRes, pendingRes, verifiedRes, monthlyRes] =
           await Promise.all([
-            axios.get(`${baseUrl}/analytics/total/${issuerId}`, {
-              headers: { Authorization: `Bearer ${token}` },
-            }),
-            axios.get(`${baseUrl}/analytics/pending/${issuerId}`, {
-              headers: { Authorization: `Bearer ${token}` },
-            }),
-            axios.get(`${baseUrl}/analytics/verified/${issuerId}`, {
-              headers: { Authorization: `Bearer ${token}` },
-            }),
-            axios.get(`${baseUrl}/analytics/uploads/monthly/${issuerId}`, {
-              headers: { Authorization: `Bearer ${token}` },
-            }),
+            axios.get(`/analytics/total/${issuerId}`),
+            axios.get(`/analytics/pending/${issuerId}`),
+            axios.get(`/analytics/verified/${issuerId}`),
+            axios.get(`/analytics/uploads/monthly/${issuerId}`),
           ]);
 
         console.log("Total response:", totalRes.data); // ✅ Now it will run

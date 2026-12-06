@@ -1,7 +1,7 @@
 import React, {useState,useEffect} from 'react'
 import { Html5QrcodeScanner } from "html5-qrcode";
 import './verifiyDocument.css'
-import axios from "axios"
+import axios from "../../../Axios/axiosInstance"
 import { Link } from 'react-router-dom';
 const VerifiyDocument = () => {
  
@@ -26,12 +26,7 @@ const VerifiyDocument = () => {
 
         try {
           const res = await axios.get(
-            `http://localhost:3000/api/document/verify/${docId}`,
-            {
-              headers: {
-                Authorization: `Bearer ${localStorage.getItem("token")}`, // send token for auth
-              },
-            }
+            `/document/verify/${docId}`
           );
 
           if (res.data.success) {
