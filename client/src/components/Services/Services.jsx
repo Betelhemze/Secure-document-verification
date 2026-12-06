@@ -4,7 +4,7 @@ import docAuth from '../../assets/doc auth.jpg'
 import qrCode from '../../assets/qr code.jpg'
 import roleBased from '../../assets/role based.jpeg'
 
-import "./Services.css";
+import "./services.css";
 
 const services = [
   {
